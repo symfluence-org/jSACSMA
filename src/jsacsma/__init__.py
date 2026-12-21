@@ -8,7 +8,7 @@ A native NumPy/JAX implementation of the NWS operational standard:
 - Snow-17: Anderson (1973, 2006) temperature-index snow model
 - SAC-SMA: Burnash (1995) Sacramento Soil Moisture Accounting model
 
-26 calibration parameters providing a dual-layer tension/free water
+16 SAC-SMA and 11 Snow-17 parameters providing a dual-layer tension/free water
 conceptual model, bridging complexity between GR4J (4-6 params) and
 distributed models.
 

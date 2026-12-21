@@ -11,7 +11,7 @@ from typing import Callable, Dict, List
 
 import xarray as xr
 
-from ._symfluence_compat import ForcingAdapter
+from symfluence.core.modeling.adapters import ForcingAdapter
 
 
 class SacSmaForcingAdapter(ForcingAdapter):

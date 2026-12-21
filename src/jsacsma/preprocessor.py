@@ -16,12 +16,9 @@ import pandas as pd
 import xarray as xr
 
 from symfluence.core.constants import UnitDetectionThresholds
-
-from ._symfluence_compat import (
-    BaseModelPreProcessor,
-    SpatialModeDetectionMixin,
-    create_netcdf_encoding,
-)
+from symfluence.core.modeling.base import BaseModelPreProcessor
+from symfluence.core.modeling.mixins import SpatialModeDetectionMixin
+from symfluence.core.modeling.netcdf_utils import create_netcdf_encoding
 
 
 class SacSmaPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # type: ignore[misc]
@@ -73,7 +70,7 @@ class SacSmaPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # t
         """Prepare forcing data for lumped SAC-SMA simulation."""
         self.logger.info("Preparing lumped forcing data for SAC-SMA")
 
-        from ._symfluence_compat import ForcingDataProcessor
+        from symfluence.core.modeling.utilities import ForcingDataProcessor
 
         # Load basin-averaged forcing
         fdp = ForcingDataProcessor(self.config, self.logger)
@@ -240,7 +237,7 @@ class SacSmaPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # t
 
     def _calculate_hamon_pet(self, temp: np.ndarray, time: pd.DatetimeIndex) -> np.ndarray:
         """Calculate PET using Hamon method."""
-        from ._symfluence_compat import PETCalculatorMixin
+        from symfluence.core.modeling.mixins.pet_calculator import PETCalculatorMixin
 
         self.logger.info("Calculating PET using Hamon method")
         lat = self.latitude

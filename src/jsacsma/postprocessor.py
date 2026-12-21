@@ -7,7 +7,7 @@ SAC-SMA Model Postprocessor.
 Uses StandardModelPostProcessor for minimal boilerplate.
 """
 
-from ._symfluence_compat import StandardModelPostProcessor
+from symfluence.core.modeling.base.standard_postprocessor import StandardModelPostProcessor
 
 
 class SacSmaPostProcessor(StandardModelPostProcessor):
