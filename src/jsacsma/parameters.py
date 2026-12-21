@@ -4,7 +4,7 @@
 """
 SAC-SMA + Snow-17 Parameter Definitions.
 
-Defines all 26 parameters (10 Snow-17 + 16 SAC-SMA) with bounds, defaults,
+Defines all 27 parameters (11 Snow-17 + 16 SAC-SMA) with bounds, defaults,
 and NamedTuple structures for the coupled model.
 
 Snow-17 definitions are imported from the standalone ``jsnow17`` package.

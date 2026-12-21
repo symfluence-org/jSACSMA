@@ -17,15 +17,11 @@ import pandas as pd
 import xarray as xr
 
 from symfluence.core.exceptions import ModelExecutionError, symfluence_error_handler
-
-from ._symfluence_compat import (
-    BaseModelRunner,
-    ObservationLoaderMixin,
-    SpatialModeDetectionMixin,
-    SpatialOrchestrator,
-    calculate_catchment_area_km2,
-    create_netcdf_encoding,
-)
+from symfluence.core.geometry_utils import calculate_catchment_area_km2
+from symfluence.core.modeling.base import BaseModelRunner
+from symfluence.core.modeling.execution import SpatialOrchestrator
+from symfluence.core.modeling.mixins import ObservationLoaderMixin, SpatialModeDetectionMixin
+from symfluence.core.modeling.netcdf_utils import create_netcdf_encoding
 
 
 class SacSmaRunner(
@@ -283,7 +279,7 @@ class SacSmaRunner(
     def _calculate_and_log_metrics(self) -> None:
         """Calculate and log performance metrics."""
         try:
-            from ._symfluence_compat import kge, nse
+            from symfluence.core.metrics.metrics import kge, nse
 
             output_file = self.output_dir / f"{self.domain_name}_sacsma_output.nc"
             if not output_file.exists():
